@@ -4,102 +4,125 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jenny Nail Salon · Edison Park, Chicago</title>
-  <meta name="description" content="Jenny Nail Salon in Edison Park, Chicago. Gel manicures, pedicures, Gel X, chrome and nail art. Book your appointment online." />
+  <meta name="description" content="Jenny Nail Salon in Edison Park, Chicago. Gel manicures, pedicures, Gel X, chrome and nail art. Book your appointment online in under a minute." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="logo">Jenny <span>Nail Salon</span></a>
+<body class="is-loading">
+  <!-- Intro curtain -->
+  <div class="curtain" aria-hidden="true"><span class="curtain-word">Jenny</span></div>
+
+  <header class="site-header" id="header">
+    <div class="wrap header-inner">
+      <a href="#top" class="logo">Jenny<em>Nail Salon</em></a>
       <nav class="nav" aria-label="Main">
         <a href="#services">Services</a>
-        <a href="#gallery">Gallery</a>
+        <a href="#work">Our work</a>
         <a href="#reviews">Reviews</a>
         <a href="#visit">Visit</a>
       </nav>
-      <button class="btn btn-primary btn-sm" data-open-booking>Book now</button>
+      <button class="btn btn-dark btn-sm" data-open-booking><span>Book now</span></button>
     </div>
   </header>
 
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <div class="container hero-inner">
+      <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Edison Park · Chicago</p>
-          <h1>Beautiful nails,<br />booked in a minute.</h1>
-          <p class="lead">Gel manicures, pedicures, Gel X, chrome and custom nail art. Pick your service, choose a time, and you're all set.</p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" data-open-booking>Book an appointment</button>
-            <a href="#services" class="btn btn-ghost">See services &amp; prices</a>
+          <h1 class="split">
+            <span class="line"><span>Nails that</span></span>
+            <span class="line"><span><em>turn heads,</em></span></span>
+            <span class="line"><span>right in Edison Park.</span></span>
+          </h1>
+          <p class="lead fade-up" style="--d:.55s">Gel, Gel X, pedicures, chrome and hand-painted art at Jenny Nail Salon. Pick a service and a time, and your chair is waiting.</p>
+          <div class="hero-cta fade-up" style="--d:.7s">
+            <button class="btn btn-accent btn-lg" data-open-booking><span>Book your appointment</span><i class="arrow">→</i></button>
+            <p class="next-open" id="next-open"><span class="pulse"></span><span id="next-open-text">Checking times…</span></p>
           </div>
-          <p class="hero-note">Open late · Last-minute appointments welcome</p>
+          <ul class="hero-facts fade-up" style="--d:.85s">
+            <li><strong>$45</strong> gel manicure</li>
+            <li><strong>$50</strong> pedicure</li>
+            <li><strong>Late</strong> appointments</li>
+          </ul>
         </div>
-        <div class="hero-media">
-          <!-- Replace with a real photo: <img src="images/hero.jpg" alt="..."> -->
-          <div class="photo photo-hero" data-photo="images/hero.jpg" role="img" aria-label="Nail work at Jenny Nail Salon"></div>
+
+        <!-- Illustrated polish fan -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="nails" id="hero-nails"></div>
+          <div class="hero-photo" data-photo="images/hero.jpg"></div>
         </div>
       </div>
     </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
 
     <!-- SERVICES -->
-    <section id="services" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Services &amp; prices</h2>
-          <p>Tap any service to book it.</p>
+    <section id="services" class="services">
+      <div class="wrap">
+        <div class="services-head">
+          <h2 data-reveal>Pick your set.</h2>
+          <p data-reveal style="--d:.1s">Tap any service to start booking with it already chosen.</p>
         </div>
-        <div class="service-groups" id="service-list"><!-- filled by app.js --></div>
+        <div class="service-cols" id="service-list"></div>
       </div>
     </section>
 
-    <!-- GALLERY -->
-    <section id="gallery" class="section section-tint">
-      <div class="container">
-        <div class="section-head">
-          <h2>Our work</h2>
-          <p>A few recent sets from the salon.</p>
+    <!-- WORK -->
+    <section id="work" class="work">
+      <div class="wrap">
+        <div class="work-head">
+          <h2 data-reveal>Fresh from the chair.</h2>
+          <div class="work-nav" data-reveal style="--d:.1s">
+            <button class="round" id="work-prev" aria-label="Previous">←</button>
+            <button class="round" id="work-next" aria-label="Next">→</button>
+          </div>
         </div>
-        <div class="gallery" id="gallery-grid"><!-- filled by app.js --></div>
       </div>
+      <div class="work-track" id="work-track" tabindex="0" aria-label="Gallery"></div>
+      <p class="wrap work-note">Salon photos are on the way; colours shown in the meantime.</p>
     </section>
 
     <!-- REVIEWS -->
-    <section id="reviews" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>What clients say</h2>
-        </div>
-        <div class="reviews">
-          <figure class="review">
-            <blockquote>“Jasmine was amazing and helped me pick the perfect nail colors.”</blockquote>
-            <figcaption>Google review</figcaption>
-          </figure>
-          <figure class="review">
-            <blockquote>“My pedicure looked incredible and the finish was so clean.”</blockquote>
-            <figcaption>Google review</figcaption>
-          </figure>
-        </div>
+    <section id="reviews" class="reviews">
+      <div class="wrap">
+        <figure class="quote" data-reveal>
+          <blockquote>“Jasmine was amazing and helped me pick the perfect nail colors.”</blockquote>
+          <figcaption>Google review</figcaption>
+        </figure>
+        <figure class="quote quote-alt" data-reveal style="--d:.15s">
+          <blockquote>“My pedicure looked incredible and the finish was so clean.”</blockquote>
+          <figcaption>Google review</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BIG CTA -->
+    <section class="cta-band">
+      <div class="wrap cta-inner">
+        <h2 data-reveal>Your next set is<br /><em>one tap away.</em></h2>
+        <button class="btn btn-accent btn-lg" data-open-booking data-reveal style="--d:.15s"><span>Book now</span><i class="arrow">→</i></button>
       </div>
     </section>
 
     <!-- VISIT -->
-    <section id="visit" class="section section-tint">
-      <div class="container visit">
-        <div>
-          <h2>Visit us</h2>
-          <p class="visit-line"><strong>Address</strong><br /><span data-salon="address"></span></p>
-          <p class="visit-line"><strong>Phone</strong><br /><a data-salon="phone-link"></a></p>
-          <div class="visit-line"><strong>Hours</strong><ul class="hours" id="hours-list"></ul></div>
-          <div class="hero-actions">
-            <button class="btn btn-primary" data-open-booking>Book an appointment</button>
-            <a class="btn btn-ghost" data-salon="maps-link" target="_blank" rel="noopener">Get directions</a>
-          </div>
+    <section id="visit" class="visit">
+      <div class="wrap visit-inner">
+        <div data-reveal>
+          <h2>Come see us.</h2>
+          <p class="status" id="open-status"></p>
+          <dl class="visit-list">
+            <dt>Address</dt><dd><a data-salon="maps-link" target="_blank" rel="noopener"><span data-salon="address"></span></a></dd>
+            <dt>Phone</dt><dd><a data-salon="phone-link"></a></dd>
+          </dl>
+          <ul class="hours" id="hours-list"></ul>
         </div>
-        <div class="map-wrap">
+        <div class="map-wrap" data-reveal style="--d:.15s">
           <iframe id="map" title="Map to Jenny Nail Salon" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
@@ -107,79 +130,74 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> Jenny Nail Salon · Edison Park, Chicago</span>
-      <button class="link-btn" data-open-booking>Book online</button>
+    <div class="wrap footer-inner">
+      <span class="logo">Jenny<em>Nail Salon</em></span>
+      <span>© <span id="year"></span> · Edison Park, Chicago</span>
     </div>
   </footer>
 
-  <!-- Sticky mobile book button -->
-  <button class="mobile-book btn btn-primary" data-open-booking>Book an appointment</button>
+  <!-- Floating book button (phones, after scrolling past hero) -->
+  <button class="float-book btn btn-accent" id="float-book" data-open-booking><span>Book an appointment</span><i class="arrow">→</i></button>
 
-  <!-- BOOKING DIALOG -->
+  <!-- BOOKING -->
   <div class="booking" id="booking" aria-hidden="true">
-    <div class="booking-backdrop" data-close-booking></div>
+    <div class="booking-backdrop" id="booking-backdrop"></div>
     <div class="booking-panel" role="dialog" aria-modal="true" aria-labelledby="booking-title">
       <div class="booking-top">
-        <button class="icon-btn" id="booking-back" aria-label="Back">←</button>
-        <div>
-          <h2 id="booking-title">Book an appointment</h2>
-          <ol class="steps" id="steps">
-            <li data-step="1">Service</li>
-            <li data-step="2">Time</li>
-            <li data-step="3">Details</li>
-          </ol>
-        </div>
-        <button class="icon-btn" data-close-booking aria-label="Close">✕</button>
+        <button class="round" id="booking-back" aria-label="Back">←</button>
+        <h2 id="booking-title">Book your visit</h2>
+        <button class="round" id="booking-close" aria-label="Close">✕</button>
       </div>
+      <div class="progress"><span id="progress-bar"></span></div>
+      <ol class="steps" id="steps">
+        <li data-step="1">Service</li>
+        <li data-step="2">Time</li>
+        <li data-step="3">You</li>
+      </ol>
 
-      <div class="booking-body">
-        <!-- Step 1 -->
+      <div class="booking-body" id="booking-body">
         <section class="step" data-step="1">
-          <p class="step-hint">Choose one or more services.</p>
-          <div class="pick-list" id="pick-list"></div>
+          <p class="step-label">Most booked</p>
+          <div class="quick" id="quick"></div>
+          <div id="pick-list"></div>
         </section>
 
-        <!-- Step 2 -->
         <section class="step" data-step="2" hidden>
-          <p class="step-hint">Pick a day and time.</p>
           <div class="days" id="days" role="listbox" aria-label="Day"></div>
+          <p class="step-label" id="times-label"></p>
           <div class="times" id="times" role="listbox" aria-label="Time"></div>
-          <p class="empty" id="times-empty" hidden>Closed this day. Please pick another.</p>
+          <p class="empty" id="times-empty" hidden>We're closed this day. Pick another one.</p>
         </section>
 
-        <!-- Step 3 -->
         <section class="step" data-step="3" hidden>
           <form id="details-form" novalidate>
-            <label>Name
-              <input name="name" autocomplete="name" required />
-            </label>
-            <label>Phone
-              <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
-            </label>
-            <label><span>Email <span class="optional">(optional)</span></span>
-              <input name="email" type="email" autocomplete="email" />
-            </label>
-            <label><span>Notes <span class="optional">(optional)</span></span>
-              <textarea name="notes" rows="2" placeholder="Design ideas, preferred tech, etc."></textarea>
-            </label>
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" autocomplete="name" required />
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+            <label for="f-email">Email <span class="optional">optional</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" />
+            <label for="f-notes">Notes <span class="optional">optional</span></label>
+            <textarea id="f-notes" name="notes" rows="2" placeholder="Design ideas, a favourite tech, anything we should know"></textarea>
             <p class="form-error" id="form-error" hidden></p>
           </form>
         </section>
 
-        <!-- Done -->
         <section class="step done" data-step="4" hidden>
-          <div class="done-check">✓</div>
-          <h3>You're booked!</h3>
-          <p id="done-text"></p>
+          <svg class="done-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
+          <h3 id="done-title">You're booked!</h3>
+          <div id="done-text"></div>
           <p class="small">Need to change it? Call or text <a data-salon="phone-link"></a>.</p>
-          <button class="btn btn-ghost" data-close-booking>Done</button>
+          <button class="btn btn-dark" id="done-btn"><span>Done</span></button>
         </section>
       </div>
 
       <div class="booking-foot" id="booking-foot">
-        <div class="summary" id="summary">No service selected</div>
-        <button class="btn btn-primary" id="booking-next" disabled>Continue</button>
+        <div class="summary">
+          <span class="summary-main" id="summary-main">Choose a service</span>
+          <span class="summary-sub" id="summary-sub"></span>
+        </div>
+        <button class="btn btn-accent" id="booking-next" disabled><span>Continue</span><i class="arrow">→</i></button>
       </div>
     </div>
   </div>
